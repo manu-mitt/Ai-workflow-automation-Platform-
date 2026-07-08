@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platflow — AI-Powered Business Workflow Automation</title>
+  <meta name="description" content="Automate real business tasks by connecting APIs with AI-driven reasoning. No manual coding or work needed.">
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Glowing Background Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <i class="ph-bold ph-git-merge"></i>
+          </div>
+          <span class="logo-text">Platflow<span class="logo-dot">.</span></span>
+        </div>
+        <span class="badge badge-accent">AI Agent Active</span>
+      </div>
+      
+      <!-- Metrics Dashboard Header -->
+      <div class="header-metrics">
+        <div class="metric-item">
+          <span class="metric-label">Tasks Automated</span>
+          <span class="metric-value" id="stat-tasks">142,805</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Success Rate</span>
+          <span class="metric-value accent-green" id="stat-success">99.98%</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Active Workflows</span>
+          <span class="metric-value" id="stat-workflows">12</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Hours Saved</span>
+          <span class="metric-value accent-purple" id="stat-hours">524h</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button id="btn-new-flow" class="btn btn-secondary">
+          <i class="ph ph-plus"></i> Clear Canvas
+        </button>
+        <button id="btn-run-simulation" class="btn btn-primary">
+          <i class="ph-fill ph-play"></i> Run Automation
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Sidebar Panel -->
+      <aside class="app-sidebar">
+        <!-- AI Promp Generator -->
+        <section class="sidebar-section glow-border">
+          <div class="section-header">
+            <i class="ph-bold ph-sparkle text-purple"></i>
+            <h3>AI Workflow Generator</h3>
+          </div>
+          <p class="section-desc">Describe your business automation idea in plain English. Platflow will construct it instantly.</p>
+          <div class="ai-input-wrapper">
+            <textarea id="ai-prompt-input" placeholder="e.g., When a customer pays on Stripe, translate their order notes, email them a receipt via Gmail, and alert Slack..."></textarea>
+            <button id="btn-generate-flow" class="btn btn-primary btn-block">
+              <i class="ph-bold ph-magic-wand"></i> Generate Workflow
+            </button>
+          </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section class="sidebar-section">
+          <div class="section-header">
+            <i class="ph-bold ph-cards"></i>
+            <h3>Ready Templates</h3>
+          </div>
+          <div class="templates-list" id="templates-container">
+            <!-- Templates populated dynamically -->
+          </div>
+        </section>
+
+        <!-- Integrations Status Section -->
+        <section class="sidebar-section">
+          <div class="section-header">
+            <i class="ph-bold ph-plugs-connected"></i>
+            <h3>Connected APIs</h3>
+          </div>
+          <div class="integrations-list" id="integrations-container">
+            <!-- Integrations populated dynamically -->
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Canvas Panel -->
+      <main class="canvas-wrapper">
+        <div class="canvas-controls">
+          <div class="canvas-title">
+            <h2 id="current-flow-name">Stripe to Gmail & Slack Automation</h2>
+            <span class="badge badge-secondary" id="current-flow-status">Draft</span>
+          </div>
+          <div class="controls-group">
+            <button class="btn btn-icon" id="btn-zoom-in" title="Zoom In"><i class="ph ph-magnifying-glass-plus"></i></button>
+            <button class="btn btn-icon" id="btn-zoom-out" title="Zoom Out"><i class="ph ph-magnifying-glass-minus"></i></button>
+            <button class="btn btn-icon" id="btn-reset-zoom" title="Fit to Screen"><i class="ph ph-arrows-out-cardinal"></i></button>
+          </div>
+        </div>
+
+        <!-- The actual visual workflow workspace -->
+        <div class="workflow-canvas" id="workflow-canvas">
+          <svg class="canvas-svg" id="canvas-connections"></svg>
+          <div class="nodes-container" id="nodes-container">
+            <!-- Nodes populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Node Configuration Panel (Slide out / Drawer or Overlay) -->
+        <div class="node-config-drawer" id="node-config-drawer">
+          <div class="drawer-header">
+            <h4 id="drawer-node-title">Node Configuration</h4>
+            <button class="btn btn-icon" id="btn-close-drawer"><i class="ph ph-x"></i></button>
+          </div>
+          <div class="drawer-body" id="drawer-node-fields">
+            <!-- Fields generated dynamically based on selected node type -->
+          </div>
+          <div class="drawer-footer">
+            <button class="btn btn-primary btn-block" id="btn-save-node">Save Settings</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Simulation Logs Sidebar -->
+      <aside class="simulator-panel">
+        <div class="simulator-header">
+          <div class="sidebar-tabs">
+            <button class="tab-btn active" id="tab-console"><i class="ph ph-terminal-window"></i> Console</button>
+            <button class="tab-btn" id="tab-analytics"><i class="ph ph-chart-bar"></i> Analytics</button>
+          </div>
+          <div class="sim-controls">
+            <button class="btn btn-icon btn-sm" id="btn-sim-reset" title="Reset Simulation"><i class="ph ph-arrow-counter-clockwise"></i></button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Live Run Console -->
+        <div class="tab-pane active" id="pane-console">
+          <div class="simulator-status-bar">
+            <div class="status-indicator">
+              <span class="status-dot id-idle"></span>
+              <span id="simulator-state-text">Ready to run</span>
+            </div>
+          </div>
+          <div class="logs-container" id="logs-container">
+            <div class="log-line system">Waiting for execution trigger...</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Analytics Dashboard -->
+        <div class="tab-pane" id="pane-analytics">
+          <div class="analytics-container">
+            <div class="chart-wrapper">
+              <div class="chart-title">Workflow Execution History</div>
+              <canvas id="successChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+              <div class="chart-title">Integration Load Share</div>
+              <canvas id="loadChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast">
+    <i class="ph-bold ph-info" id="toast-icon"></i>
+    <span id="toast-message">Workflow loaded successfully!</span>
+  </div>
+
+  <!-- App Core JS Modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
